@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie App</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="app-header__left">
+          <h1 class="app-title">Danh sách phim</h1>
+
+          <nav class="main-nav">
+            <a href="231A010782_LaiQuocDat_BT34.html" class="main-nav__link">Bài tập 34</a>
+            <a href="mota.html" class="main-nav__link">Mô tả bài làm</a>
+          </nav>
+        </div>
+
+        <div class="app-header__right">
+          <div class="theme-toggle-wrap">
+            <span class="theme-toggle-wrap__label">Light</span>
+            <label class="theme-toggle" aria-label="Chế độ sáng/tối">
+              <input id="themeToggle" type="checkbox" />
+              <span class="theme-toggle__slider" aria-hidden="true"></span>
+            </label>
+            <span class="theme-toggle-wrap__label theme-toggle-wrap__label--dark">Dark</span>
+          </div>
+        </div>
+      </header>
+
+      <aside class="sidebar">
+        <div class="sidebar__section">
+          <h2 class="sidebar__heading">Bộ lọc</h2>
+        </div>
+
+        <div class="sidebar__section">
+          <label class="field-label" for="searchInput">Tìm kiếm theo tên</label>
+          <input
+            id="searchInput"
+            class="text-input"
+            type="text"
+            placeholder="Nhập từ khóa..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="sidebar__section">
+          <h3 class="sidebar__subheading">Thể loại</h3>
+          <div id="genresList" class="checkbox-list" aria-live="polite"></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="main__header">
+          <h2 class="main__title">Phim</h2>
+        </div>
+
+        <div id="movieList" class="movie-grid" aria-live="polite"></div>
+
+        <template id="movie-card-template">
+          <article class="movie-card" tabindex="0" role="button" aria-label="Chi tiết phim">
+            <div class="movie-card__poster-wrap">
+              <img class="movie-card__poster" alt="" loading="lazy" />
+            </div>
+            <h3 class="movie-card__title"></h3>
+            <div class="movie-card__meta">
+              <span class="movie-card__year"></span>
+            </div>
+          </article>
+        </template>
+      </main>
+
+      <!-- Modal chi tiết phim -->
+      <div id="movieModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal__backdrop" data-modal-close></div>
+        <div class="modal__dialog" role="document">
+          <button class="modal__close" type="button" aria-label="Đóng" data-modal-close>
+            ×
+          </button>
+
+          <div class="modal__content">
+            <div class="modal__poster-wrap">
+              <img id="modalPoster" class="modal__poster" alt="" loading="lazy" />
+            </div>
+
+            <div class="modal__info">
+              <h2 id="modalTitle" class="modal__title"></h2>
+              <p id="modalYear" class="modal__meta"></p>
+              <p id="modalDirector" class="modal__meta"></p>
+              <p id="modalCast" class="modal__meta"></p>
+              <p id="modalDescription" class="modal__description"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
+
